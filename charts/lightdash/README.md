@@ -2,7 +2,7 @@
 
 A Helm chart to deploy lightdash on kubernetes
 
-![Version: 2.16.2246](https://img.shields.io/badge/Version-2.16.2246-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.547.5](https://img.shields.io/badge/AppVersion-3.547.5-informational?style=flat-square)
+![Version: 2.16.2247](https://img.shields.io/badge/Version-2.16.2247-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.548.0](https://img.shields.io/badge/AppVersion-3.548.0-informational?style=flat-square)
 
 ## Prerequisites
 
