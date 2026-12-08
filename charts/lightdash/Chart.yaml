@@ -32,9 +32,9 @@ dependencies:
       version: 11.x.x
       name: postgresql
       repository: https://charts.bitnami.com/bitnami
+    # Vendored in charts/browserless-chrome (from https://charts.sagikazarmark.dev, 0.0.5) so its probes can be configured
     - name: browserless-chrome
-      version: 0.0.5
-      repository: https://charts.sagikazarmark.dev
+      version: 0.0.6
       condition: browserless-chrome.enabled
     - name: nats
       version: 2.12.4

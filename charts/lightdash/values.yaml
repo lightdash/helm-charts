@@ -216,6 +216,35 @@ podAntiAffinity:
 ## @param browserless-chrome.resources custom limits and requests for resources
 ## @param browserless-chrome.image.tag override appVersion in chart
 ## @param browserless-chrome.image.port override default port of service
+## @param browserless-chrome.envFrom Secrets or config maps to load as environment variables
+## @param browserless-chrome.readinessProbe override the readiness probe (default: TCP check)
+## @param browserless-chrome.livenessProbe override the liveness probe (default: TCP check)
+##
+## Probe overrides merge with the default, so set `tcpSocket: null` when switching handler:
+##
+## browserless-chrome:
+##   readinessProbe:
+##     tcpSocket: null
+##     httpGet:
+##       path: /pressure
+##       port: http
+##
+## To require a token on the headless browser, create a Secret with a `TOKEN` key
+## and give it to both sides (needs a Lightdash version that reads HEADLESS_BROWSER_TOKEN):
+##
+## browserless-chrome:
+##   envFrom:
+##     - secretRef:
+##         name: headless-browser
+## extraEnv:
+##   - name: HEADLESS_BROWSER_TOKEN
+##     valueFrom:
+##       secretKeyRef:
+##         name: headless-browser
+##         key: TOKEN
+##
+## Turn the token on with or after this chart version: older versions probe `GET /pressure`,
+## which answers 401 once the token is set, so the browser never becomes Ready.
 browserless-chrome:
   enabled: true
   replicaCount: 1
