@@ -427,6 +427,38 @@ If the migration, wait, or any Kubernetes command fails, the upgrade fails close
 
 By default, the chart creates temporary namespace-scoped Role and RoleBinding hooks before the scale-down (pre-upgrade, or also pre-install with `force`). Set `migrationJob.scaleDownWorkloads.rbac.create: false` only when the migration service account can get and delete the named backend HPA, list Deployments, patch the scale subresource for the five named Lightdash Deployments, and get, list, and watch pods. The image, timeout, resources, and RBAC settings remain under `migrationJob.scaleDownWorkloads`. When `migrationJob.serviceAccount.create` is `false`, the named custom service account must exist before the migration hook starts. When it is `true`, the chart creates the migration service account as an earlier hook.
 
+## Headless browser network policy
+
+The chart adds a `NetworkPolicy` for the headless browser pods, on by default. It only admits TCP 3000 from this release's Lightdash pods (backend, scheduler and workers). It does nothing on clusters whose network plugin does not enforce `NetworkPolicy`.
+
+On upgrade, anything else that connects to the browser is cut off until it is allowed:
+
+- another Lightdash release sharing this browser
+- a browser exposed through a LoadBalancer or NodePort `service.type`
+- service mesh traffic on the mesh's own ports
+- on network plugins that see cross-node pod traffic as node traffic: Lightdash pods on other nodes (set `browserless-chrome.networkPolicy.nodeCIDRs`)
+
+```yaml
+browserless-chrome:
+  networkPolicy:
+    additionalIngress:
+      - from:
+          - namespaceSelector:
+              matchLabels:
+                kubernetes.io/metadata.name: other-namespace
+            podSelector:
+              matchLabels:
+                app.kubernetes.io/name: lightdash
+                app.kubernetes.io/instance: other-release
+        ports:
+          - protocol: TCP
+            port: 3000
+```
+
+Set `browserless-chrome.networkPolicy.enabled: false` to turn the policy off.
+
+Egress rules (DNS, and TCP 80/443 to public IPv4 addresses only) are off by default. Their options and caveats are documented under `networkPolicy` in [`charts/browserless-chrome/values.yaml`](charts/browserless-chrome/values.yaml).
+
 ## Values
 
 Note The `secret.*` values are used to create [kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/).

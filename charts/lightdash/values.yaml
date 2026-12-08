@@ -219,6 +219,14 @@ podAntiAffinity:
 ## @param browserless-chrome.envFrom Secrets or config maps to load as environment variables
 ## @param browserless-chrome.readinessProbe override the readiness probe (default: TCP check)
 ## @param browserless-chrome.livenessProbe override the liveness probe (default: TCP check)
+## @param browserless-chrome.networkPolicy.enabled Enable a NetworkPolicy for the headless browser pods
+## @param browserless-chrome.networkPolicy.nodeCIDRs Node CIDRs allowed to reach the browser when network plugins identify cross-node pod traffic as node traffic
+## @param browserless-chrome.networkPolicy.additionalIngress Additional ingress rules for the headless browser pods
+## @param browserless-chrome.networkPolicy.egress.enabled Also restrict what the headless browser can connect to
+## @param browserless-chrome.networkPolicy.egress.dnsNamespaceSelector Namespaces the headless browser may send DNS queries to
+## @param browserless-chrome.networkPolicy.egress.dnsCIDRs Addresses the headless browser may send DNS queries to (e.g. a node-local DNS cache)
+## @param browserless-chrome.networkPolicy.egress.blockedCIDRs Ranges excluded from the headless browser's web (TCP 80/443) egress
+## @param browserless-chrome.networkPolicy.egress.additionalEgress Additional egress rules for the headless browser pods
 ##
 ## Probe overrides merge with the default, so set `tcpSocket: null` when switching handler:
 ##
@@ -262,6 +270,17 @@ browserless-chrome:
     port: 80
   env:
     CONNECTION_TIMEOUT: "180000"
+
+  # NetworkPolicy for the browser pods. Its defaults and docs are in
+  # charts/browserless-chrome/values.yaml (`networkPolicy`), so they also apply on
+  # `helm upgrade --reuse-values`. Override them here, for example:
+  #
+  # networkPolicy:
+  #   enabled: true             # ingress: TCP 3000 only from this release's Lightdash pods
+  #   egress:
+  #     enabled: true           # DNS, and TCP 80/443 to public IPv4 addresses only
+  #     dnsCIDRs:
+  #       - 169.254.20.10/32    # e.g. GKE NodeLocal DNSCache; keep dnsNamespaceSelector too
 
 ## NATS JetStream configuration
 ## ref: https://github.com/nats-io/k8s/tree/main/helm/charts/nats
