@@ -216,6 +216,23 @@ podAntiAffinity:
 ## @param browserless-chrome.resources custom limits and requests for resources
 ## @param browserless-chrome.image.tag override appVersion in chart
 ## @param browserless-chrome.image.port override default port of service
+## @param browserless-chrome.envFrom Secrets or config maps to load as environment variables
+## @param browserless-chrome.readinessProbe override the readiness probe (default: TCP check)
+## @param browserless-chrome.livenessProbe override the liveness probe (default: TCP check)
+##
+## To require a token on the headless browser, create a Secret with a `TOKEN` key
+## and give it to both sides (needs a Lightdash version that reads HEADLESS_BROWSER_TOKEN):
+##
+## browserless-chrome:
+##   envFrom:
+##     - secretRef:
+##         name: headless-browser
+## extraEnv:
+##   - name: HEADLESS_BROWSER_TOKEN
+##     valueFrom:
+##       secretKeyRef:
+##         name: headless-browser
+##         key: TOKEN
 browserless-chrome:
   enabled: true
   replicaCount: 1

@@ -332,7 +332,7 @@ For long migrations, set `migrationJob.enabled=true`. The migration hook Job has
 |------------|------|---------|
 | https://charts.bitnami.com/bitnami | common | 1.x.x |
 | https://charts.bitnami.com/bitnami | postgresql | 11.x.x |
-| https://charts.sagikazarmark.dev | browserless-chrome | 0.0.5 |
+|  | browserless-chrome | 0.0.6 |
 | https://nats-io.github.io/k8s/helm/charts/ | nats | 2.12.4 |
 
 ## High Availability
