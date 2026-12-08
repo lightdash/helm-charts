@@ -127,9 +127,9 @@ if [[ "${SKIP_CHART_PUBLISH:-0}" != "1" ]]; then
   helm dependency update "$CHART_COPY"
 
   # Strip test templates from every pulled subchart tgz. Subchart tests
-  # (e.g. browserless-chrome's test-connection) reference busybox on
-  # Docker Hub, which AWS Marketplace review rejects even though tests
-  # are never run on customer installs.
+  # can reference images on Docker Hub (e.g. busybox), which AWS
+  # Marketplace review rejects even though tests are never run on
+  # customer installs.
   for subchart_tgz in "$CHART_COPY/charts"/*.tgz; do
     [[ -f "$subchart_tgz" ]] || continue
     extract_dir="$WORK_DIR/subchart-$(basename "$subchart_tgz" .tgz)"

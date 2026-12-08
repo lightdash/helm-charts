@@ -184,7 +184,8 @@ networkPolicy:
 
     # -- Namespaces the browser may send DNS (UDP and TCP 53) to. Keep this even when `dnsCIDRs`
     # is set: on some network plugins (e.g. GKE Dataplane V2 with NodeLocal DNSCache) this rule
-    # is what lets DNS through.
+    # is what lets DNS through. Overrides merge with this default, so to select by another
+    # label, also set `kubernetes.io/metadata.name: null`.
     dnsNamespaceSelector:
       matchLabels:
         kubernetes.io/metadata.name: kube-system

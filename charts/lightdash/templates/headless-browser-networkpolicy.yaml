@@ -1,5 +1,6 @@
 {{- $browser := index .Values "browserless-chrome" }}
-{{- if and $browser.enabled $browser.networkPolicy.enabled }}
+{{- if $browser.enabled }}
+{{- if $browser.networkPolicy.enabled }}
 {{- $policy := $browser.networkPolicy }}
 {{- /* Context shaped like the subchart's, so its own selector labels helper applies */ -}}
 {{- $browserContext := dict "Chart" (dict "Name" "browserless-chrome") "Values" $browser "Release" .Release }}
@@ -75,4 +76,5 @@ spec:
     {{- toYaml . | nindent 4 }}
     {{- end }}
   {{- end }}
+{{- end }}
 {{- end }}
