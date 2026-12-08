@@ -27,6 +27,14 @@ spec:
         # The subchart's container port, which it does not make configurable
         - protocol: TCP
           port: 3000
+    {{- range $policy.nodeCIDRs }}
+    - from:
+        - ipBlock:
+            cidr: {{ . | quote }}
+      ports:
+        - protocol: TCP
+          port: 3000
+    {{- end }}
     {{- with $policy.additionalIngress }}
     {{- toYaml . | nindent 4 }}
     {{- end }}
