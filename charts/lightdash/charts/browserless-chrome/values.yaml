@@ -45,7 +45,7 @@ livenessProbe:
   tcpSocket:
     port: http
 
-# -- Container readiness probe. A TCP check, because every HTTP route answers 401 without the token once `TOKEN` is set.
+# -- Container readiness probe. A TCP check, because `/pressure` answers 401 without the token once `TOKEN` is set.
 readinessProbe:
   tcpSocket:
     port: http
