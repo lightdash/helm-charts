@@ -473,6 +473,17 @@ If you don't want helm to manage this, you may wish to separately create a secre
 | browserless-chrome.env.CONNECTION_TIMEOUT | string | `"180000"` |  |
 | browserless-chrome.image.repository | string | `"ghcr.io/browserless/chromium"` |  |
 | browserless-chrome.image.tag | string | `"v2.49.0"` |  |
+| browserless-chrome.networkPolicy.additionalIngress | list | `[]` |  |
+| browserless-chrome.networkPolicy.egress.additionalEgress | list | `[]` |  |
+| browserless-chrome.networkPolicy.egress.blockedCIDRs[0] | string | `"10.0.0.0/8"` |  |
+| browserless-chrome.networkPolicy.egress.blockedCIDRs[1] | string | `"172.16.0.0/12"` |  |
+| browserless-chrome.networkPolicy.egress.blockedCIDRs[2] | string | `"192.168.0.0/16"` |  |
+| browserless-chrome.networkPolicy.egress.blockedCIDRs[3] | string | `"169.254.0.0/16"` |  |
+| browserless-chrome.networkPolicy.egress.blockedCIDRs[4] | string | `"100.64.0.0/10"` |  |
+| browserless-chrome.networkPolicy.egress.dnsCIDRs | list | `[]` |  |
+| browserless-chrome.networkPolicy.egress.dnsNamespaceSelector.matchLabels."kubernetes.io/metadata.name" | string | `"kube-system"` |  |
+| browserless-chrome.networkPolicy.egress.enabled | bool | `false` |  |
+| browserless-chrome.networkPolicy.enabled | bool | `true` |  |
 | browserless-chrome.replicaCount | int | `1` |  |
 | browserless-chrome.resources.limits.cpu | string | `"500m"` |  |
 | browserless-chrome.resources.limits.memory | string | `"512Mi"` |  |

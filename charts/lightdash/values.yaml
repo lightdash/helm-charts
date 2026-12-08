@@ -219,6 +219,13 @@ podAntiAffinity:
 ## @param browserless-chrome.envFrom Secrets or config maps to load as environment variables
 ## @param browserless-chrome.readinessProbe override the readiness probe (default: TCP check)
 ## @param browserless-chrome.livenessProbe override the liveness probe (default: TCP check)
+## @param browserless-chrome.networkPolicy.enabled Enable a NetworkPolicy for the headless browser pods
+## @param browserless-chrome.networkPolicy.additionalIngress Additional ingress rules for the headless browser pods
+## @param browserless-chrome.networkPolicy.egress.enabled Also restrict what the headless browser can connect to
+## @param browserless-chrome.networkPolicy.egress.dnsNamespaceSelector Namespaces the headless browser may send DNS queries to
+## @param browserless-chrome.networkPolicy.egress.dnsCIDRs Addresses the headless browser may send DNS queries to (e.g. a node-local DNS cache)
+## @param browserless-chrome.networkPolicy.egress.blockedCIDRs Ranges excluded from the headless browser's web (TCP 80/443) egress
+## @param browserless-chrome.networkPolicy.egress.additionalEgress Additional egress rules for the headless browser pods
 ##
 ## Probe overrides merge with the default, so set `tcpSocket: null` when switching handler:
 ##
@@ -262,6 +269,37 @@ browserless-chrome:
     port: 80
   env:
     CONNECTION_TIMEOUT: "180000"
+
+  # The browser renders pages that users author, so this policy limits who can reach it
+  # and, optionally, what it can reach. It is a no-op on clusters whose network plugin
+  # does not enforce NetworkPolicy.
+  networkPolicy:
+    enabled: true
+    # Ingress is always restricted: only this release's Lightdash pods (backend, scheduler
+    # and workers) may connect, on the browser's port (3000). Add rules here for anything
+    # else that must reach it.
+    additionalIngress: []
+    egress:
+      # Off by default: a DNS rule that does not match the cluster breaks rendering.
+      # When on, the browser may only make DNS queries (UDP and TCP 53) to the destinations
+      # below, and connect over TCP 80/443 to any address outside blockedCIDRs.
+      # The browser loads Lightdash through SITE_URL, so if SITE_URL resolves to an address
+      # in blockedCIDRs (e.g. an internal load balancer), allow it with additionalEgress.
+      enabled: false
+      # Set to null to allow DNS only to dnsCIDRs
+      dnsNamespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
+      # e.g. GKE NodeLocal DNSCache: 169.254.20.10/32
+      dnsCIDRs: []
+      # Private, link-local (cloud metadata servers) and shared address ranges
+      blockedCIDRs:
+        - 10.0.0.0/8
+        - 172.16.0.0/12
+        - 192.168.0.0/16
+        - 169.254.0.0/16
+        - 100.64.0.0/10
+      additionalEgress: []
 
 ## NATS JetStream configuration
 ## ref: https://github.com/nats-io/k8s/tree/main/helm/charts/nats

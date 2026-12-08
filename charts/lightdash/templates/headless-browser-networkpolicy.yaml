@@ -1,0 +1,70 @@
+{{- $browser := index .Values "browserless-chrome" }}
+{{- if and $browser.enabled $browser.networkPolicy.enabled }}
+{{- $policy := $browser.networkPolicy }}
+{{- /* Context shaped like the subchart's, so its own selector labels helper applies */ -}}
+{{- $browserContext := dict "Chart" (dict "Name" "browserless-chrome") "Values" $browser "Release" .Release }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "lightdash.fullname" . }}-headless-browser
+  labels:
+    {{- include "lightdash.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "browserless-chrome.selectorLabels" $browserContext | nindent 6 }}
+  policyTypes:
+    - Ingress
+    {{- if $policy.egress.enabled }}
+    - Egress
+    {{- end }}
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              {{- include "lightdash.selectorLabels" . | nindent 14 }}
+      ports:
+        # The subchart's container port, which it does not make configurable
+        - protocol: TCP
+          port: 3000
+    {{- with $policy.additionalIngress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- if $policy.egress.enabled }}
+  {{- if not (or $policy.egress.dnsNamespaceSelector $policy.egress.dnsCIDRs) }}
+  {{- fail "browserless-chrome.networkPolicy.egress needs dnsNamespaceSelector or dnsCIDRs, or the browser cannot resolve names" }}
+  {{- end }}
+  egress:
+    - to:
+        {{- with $policy.egress.dnsNamespaceSelector }}
+        - namespaceSelector:
+            {{- toYaml . | nindent 12 }}
+        {{- end }}
+        {{- range $policy.egress.dnsCIDRs }}
+        - ipBlock:
+            cidr: {{ . | quote }}
+        {{- end }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    - to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            {{- with $policy.egress.blockedCIDRs }}
+            except:
+              {{- range . }}
+              - {{ . | quote }}
+              {{- end }}
+            {{- end }}
+      ports:
+        - protocol: TCP
+          port: 80
+        - protocol: TCP
+          port: 443
+    {{- with $policy.egress.additionalEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+  {{- end }}
+{{- end }}
