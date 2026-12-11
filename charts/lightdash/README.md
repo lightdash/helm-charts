@@ -2,7 +2,7 @@
 
 A Helm chart to deploy lightdash on kubernetes
 
-![Version: 2.16.2282](https://img.shields.io/badge/Version-2.16.2282-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.553.9](https://img.shields.io/badge/AppVersion-3.553.9-informational?style=flat-square)
+![Version: 2.16.2283](https://img.shields.io/badge/Version-2.16.2283-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.553.9](https://img.shields.io/badge/AppVersion-3.553.9-informational?style=flat-square)
 
 ## Prerequisites
 
@@ -504,12 +504,12 @@ If you don't want helm to manage this, you may wish to separately create a secre
 | browserless-chrome.enabled | bool | `true` |  |
 | browserless-chrome.env.CONNECTION_TIMEOUT | string | `"180000"` |  |
 | browserless-chrome.image.repository | string | `"ghcr.io/browserless/chromium"` |  |
-| browserless-chrome.image.tag | string | `"v2.49.0"` |  |
+| browserless-chrome.image.tag | string | `"v2.66.0"` |  |
 | browserless-chrome.replicaCount | int | `1` |  |
-| browserless-chrome.resources.limits.cpu | string | `"500m"` |  |
-| browserless-chrome.resources.limits.memory | string | `"512Mi"` |  |
-| browserless-chrome.resources.requests.cpu | string | `"500m"` |  |
-| browserless-chrome.resources.requests.memory | string | `"512Mi"` |  |
+| browserless-chrome.resources.limits.cpu | string | `"2"` |  |
+| browserless-chrome.resources.limits.memory | string | `"4Gi"` |  |
+| browserless-chrome.resources.requests.cpu | string | `"2"` |  |
+| browserless-chrome.resources.requests.memory | string | `"4Gi"` |  |
 | browserless-chrome.service.port | int | `80` |  |
 | configMap.DBT_PROJECT_DIR | string | `""` | Path to your local dbt project. Only set this value if you are mounting a DBT project |
 | configMap.PORT | string | `"8080"` | Port for lightdash |
