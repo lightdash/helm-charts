@@ -258,11 +258,11 @@ browserless-chrome:
   replicaCount: 1
   resources:
     limits:
-      memory: "4Gi"
-      cpu: "2"
+      memory: "2Gi"
+      cpu: "1"
     requests:
-      memory: "4Gi"
-      cpu: "2"
+      memory: "2Gi"
+      cpu: "1"
   image:
     repository: "ghcr.io/browserless/chromium"
     tag: "v2.66.0"
