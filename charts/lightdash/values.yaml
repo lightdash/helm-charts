@@ -265,7 +265,7 @@ browserless-chrome:
       cpu: "1"
   image:
     repository: "ghcr.io/browserless/chromium"
-    tag: "v2.58.2"
+    tag: "v2.66.1"
   service:
     port: 80
   env:
