@@ -39,6 +39,42 @@ entries:
     version: 3.0.0-beta.1
   - apiVersion: v2
     appVersion: 3.553.9
+    created: "2026-12-18T08:35:03.584360433Z"
+    dependencies:
+    - name: common
+      repository: https://charts.bitnami.com/bitnami
+      tags:
+      - bitnami-common
+      version: 1.x.x
+    - condition: postgresql.enabled
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 11.x.x
+    - condition: browserless-chrome.enabled
+      name: browserless-chrome
+      repository: ""
+      version: 0.0.6
+    - condition: nats.enabled
+      name: nats
+      repository: https://nats-io.github.io/k8s/helm/charts/
+      version: 2.12.4
+    description: A Helm chart to deploy lightdash on kubernetes
+    digest: cc785ca84774ab3604dc908d3a6f27fc98389fd048836faab11dac6504159b4c
+    icon: https://docs.lightdash.com/img/logo.png
+    maintainers:
+    - email: oliver@lightdash.com
+      name: owlas
+      url: https://github.com/owlas
+    - email: jim@ramtank.com
+      name: jim80net
+      url: https://github.com/jim80net
+    name: lightdash
+    type: application
+    urls:
+    - https://github.com/lightdash/helm-charts/releases/download/lightdash-2.16.2284/lightdash-2.16.2284.tgz
+    version: 2.16.2284
+  - apiVersion: v2
+    appVersion: 3.553.9
     created: "2026-12-14T13:22:25.686759854Z"
     dependencies:
     - name: common
@@ -79108,4 +79144,4 @@ entries:
     urls:
     - https://github.com/lightdash/helm-charts/releases/download/lightdash-0.1.0/lightdash-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-14T13:22:25.689935819Z"
+generated: "2026-12-18T08:35:03.58839482Z"
