@@ -2,7 +2,7 @@
 
 A Helm chart to deploy lightdash on kubernetes
 
-![Version: 2.16.2284](https://img.shields.io/badge/Version-2.16.2284-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.553.9](https://img.shields.io/badge/AppVersion-3.553.9-informational?style=flat-square)
+![Version: 2.16.2285](https://img.shields.io/badge/Version-2.16.2285-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 3.553.9](https://img.shields.io/badge/AppVersion-3.553.9-informational?style=flat-square)
 
 ## Prerequisites
 
@@ -504,7 +504,7 @@ If you don't want helm to manage this, you may wish to separately create a secre
 | browserless-chrome.enabled | bool | `true` |  |
 | browserless-chrome.env.CONNECTION_TIMEOUT | string | `"180000"` |  |
 | browserless-chrome.image.repository | string | `"ghcr.io/browserless/chromium"` |  |
-| browserless-chrome.image.tag | string | `"v2.58.2"` |  |
+| browserless-chrome.image.tag | string | `"v2.66.1"` |  |
 | browserless-chrome.replicaCount | int | `1` |  |
 | browserless-chrome.resources.limits.cpu | string | `"1"` |  |
 | browserless-chrome.resources.limits.memory | string | `"2Gi"` |  |
